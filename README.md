@@ -8,7 +8,6 @@ A complete Flutter mobile application for managing ice cream distribution to sma
 - **Dashboard**: Overview with quick actions and statistics
 - **Product Management**: Full CRUD operations for products (name, cost price, stock)
 - **Customer Management**: Full CRUD operations for customers (name, address, phone)
-- **Transaction Management**: Multi-step order creation flow with dynamic pricing
 - **Settings**: Global margin configuration and logout
 
 ## Tech Stack
@@ -143,13 +142,6 @@ lib/
 │   │       └── pages/
 │   │           ├── customer_list_page.dart
 │   │           └── customer_form_page.dart
-│   ├── transaction/
-│   │   ├── providers/
-│   │   │   └── transaction_provider.dart
-│   │   └── presentation/
-│   │       └── pages/
-│   │           ├── transactions_page.dart
-│   │           └── create_order_page.dart
 │   └── settings/
 │       ├── providers/
 │       │   └── settings_provider.dart
@@ -161,23 +153,25 @@ lib/
 
 ## Key Features Explained
 
-### Dynamic Pricing
-Product display prices are calculated using: `DisplayPrice = CostPrice + (CostPrice * GlobalMargin / 100)`
+### Product & Customer Management
 
-The global margin is fetched from the `app_settings` table and can be updated in the Settings page.
+- Create, read, update, and delete products with cost price and stock tracking
+- Manage customer information including name, address, and phone number
+- All prices displayed in Indonesian Rupiah (Rp) format
 
-### Transaction Flow
-1. Select Customer
-2. Select Products (with dynamic pricing)
-3. Review Order Summary
-4. Submit (creates transaction, decreases stock)
+### Global Margin Settings
+
+The global margin percentage can be configured in the Settings page. This setting will be used for future transaction features.
 
 ### Authentication Guard
+
 The router automatically redirects:
+
 - Unauthenticated users → `/login`
 - Authenticated users trying to access `/login` → `/home`
 
 ## License
 
 This project is private and not intended for public use.
+
 # POS-Mobile
