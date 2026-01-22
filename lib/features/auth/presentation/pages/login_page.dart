@@ -36,17 +36,31 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     try {
       final auth = ref.read(authProvider);
-      await auth.signIn(
-        _emailController.text.trim(),
-        _passwordController.text,
-      );
-      
+      await auth.signIn(_emailController.text.trim(), _passwordController.text);
+
       if (mounted) {
         context.go('/home');
       }
     } catch (e) {
+      String errorMsg = e.toString();
+
+      if (errorMsg.contains('Failed host lookup') ||
+          errorMsg.contains('SocketException') ||
+          errorMsg.contains('No address associated')) {
+        errorMsg =
+            'Tidak dapat terhubung ke server.\n\n'
+            'Pastikan:\n'
+            '• HP terhubung ke internet\n'
+            '• Koneksi internet stabil\n'
+            '• Coba restart aplikasi';
+      } else if (errorMsg.contains('Invalid login credentials')) {
+        errorMsg = 'Email atau password salah';
+      } else if (errorMsg.contains('Exception: ')) {
+        errorMsg = errorMsg.replaceFirst('Exception: ', '');
+      }
+
       setState(() {
-        _errorMessage = e.toString().replaceFirst('Exception: ', '');
+        _errorMessage = errorMsg;
         _isLoading = false;
       });
     }
@@ -69,19 +83,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     Icons.icecream,
                     size: 80,
                     color: Theme.of(context).colorScheme.primary,
-                  )
-                      .animate()
-                      .fadeIn(duration: 600.ms)
-                      .scale(delay: 200.ms),
+                  ).animate().fadeIn(duration: 600.ms).scale(delay: 200.ms),
                   const SizedBox(height: 16),
                   Text(
-                    'IceFlow',
-                    style: GoogleFonts.poppins(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  )
+                        'IceFlow',
+                        style: GoogleFonts.poppins(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      )
                       .animate()
                       .fadeIn(duration: 600.ms, delay: 300.ms)
                       .slideY(begin: -0.2, end: 0),
@@ -92,51 +103,49 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       fontSize: 16,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 600.ms, delay: 400.ms),
+                  ).animate().fadeIn(duration: 600.ms, delay: 400.ms),
                   const SizedBox(height: 48),
                   TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: const Icon(Icons.email_outlined),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
-                      }
-                      if (!value.contains('@')) {
-                        return 'Please enter a valid email';
-                      }
-                      return null;
-                    },
-                  )
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          labelText: 'Email',
+                          prefixIcon: const Icon(Icons.email_outlined),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your email';
+                          }
+                          if (!value.contains('@')) {
+                            return 'Please enter a valid email';
+                          }
+                          return null;
+                        },
+                      )
                       .animate()
                       .fadeIn(duration: 600.ms, delay: 500.ms)
                       .slideX(begin: -0.2, end: 0),
                   const SizedBox(height: 16),
                   TextFormField(
-                    controller: _passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      labelText: 'Password',
-                      prefixIcon: const Icon(Icons.lock_outlined),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
-                      }
-                      return null;
-                    },
-                  )
+                        controller: _passwordController,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: 'Password',
+                          prefixIcon: const Icon(Icons.lock_outlined),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your password';
+                          }
+                          return null;
+                        },
+                      )
                       .animate()
                       .fadeIn(duration: 600.ms, delay: 600.ms)
                       .slideX(begin: -0.2, end: 0),
@@ -152,14 +161,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         children: [
                           Icon(
                             Icons.error_outline,
-                            color: Theme.of(context).colorScheme.onErrorContainer,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onErrorContainer,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               _errorMessage!,
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onErrorContainer,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onErrorContainer,
                               ),
                             ),
                           ),
@@ -169,27 +182,29 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   ],
                   const SizedBox(height: 24),
                   FilledButton(
-                    onPressed: _isLoading ? null : _handleLogin,
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(
-                            'Login',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        onPressed: _isLoading ? null : _handleLogin,
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                  )
+                        ),
+                        child: _isLoading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text(
+                                'Login',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                      )
                       .animate()
                       .fadeIn(duration: 600.ms, delay: 700.ms)
                       .slideY(begin: 0.2, end: 0),

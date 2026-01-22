@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class HomePage extends StatefulWidget {
   final Widget child;
@@ -11,18 +13,23 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _currentIndex = 0;
+  int _getCurrentIndex(BuildContext context) {
+    final location = GoRouterState.of(context).matchedLocation;
+    if (location == '/home') return 0;
+    if (location == '/transactions') return 1;
+    if (location == '/settings') return 2;
+    return 0;
+  }
 
   void _onTabTapped(int index) {
-    setState(() {
-      _currentIndex = index;
-    });
-
     switch (index) {
       case 0:
         context.go('/home');
         break;
       case 1:
+        context.go('/transactions');
+        break;
+      case 2:
         context.go('/settings');
         break;
     }
@@ -30,16 +37,35 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final currentIndex = _getCurrentIndex(context);
+
     return Scaffold(
       body: widget.child,
+      floatingActionButton: currentIndex == 0
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                context.push('/orders/create');
+              },
+              icon: const Icon(Icons.add_shopping_cart),
+              label: Text(
+                'New Sale',
+                style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+              ),
+            ).animate().scale(delay: 200.ms).fadeIn()
+          : null,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
+        selectedIndex: currentIndex,
         onDestinationSelected: _onTabTapped,
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.dashboard_outlined),
             selectedIcon: const Icon(Icons.dashboard),
             label: 'Dashboard',
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long),
+            label: 'Transactions',
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),

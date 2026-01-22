@@ -5,11 +5,13 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/home/presentation/pages/dashboard_page.dart';
+import '../../features/transaction/presentation/pages/transactions_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/product/presentation/pages/product_list_page.dart';
 import '../../features/product/presentation/pages/product_form_page.dart';
 import '../../features/customer/presentation/pages/customer_list_page.dart';
 import '../../features/customer/presentation/pages/customer_form_page.dart';
+import '../../features/transaction/presentation/pages/create_order_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -46,6 +48,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const DashboardPage(),
           ),
           GoRoute(
+            path: '/transactions',
+            builder: (context, state) => const TransactionsPage(),
+          ),
+          GoRoute(
             path: '/settings',
             builder: (context, state) => const SettingsPage(),
           ),
@@ -80,6 +86,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           final id = state.pathParameters['id']!;
           return CustomerFormPage(customerId: id);
         },
+      ),
+      GoRoute(
+        path: '/orders/create',
+        builder: (context, state) => const CreateOrderPage(),
       ),
     ],
   );
