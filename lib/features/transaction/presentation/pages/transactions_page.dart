@@ -15,14 +15,28 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
 class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
   String _searchQuery = '';
   DateTime? _selectedDate;
   TransactionStatus? _selectedStatus;
 
   @override
+  void initState() {
+    super.initState();
+    _updateDateController();
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
+    _dateController.dispose();
     super.dispose();
+  }
+
+  void _updateDateController() {
+    _dateController.text = _selectedDate == null
+        ? ''
+        : DateFormat('dd MMM yyyy').format(_selectedDate!);
   }
 
   List<Transaction> _filterTransactions(List<Transaction> transactions) {
@@ -67,7 +81,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Transactions',
+          'Transaksi',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -91,7 +105,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'No transactions yet',
+                          'Belum ada transaksi',
                           style: GoogleFonts.poppins(
                             fontSize: 18,
                             color: Theme.of(
@@ -116,7 +130,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'No transactions found',
+                          'Transaksi tidak ditemukan',
                           style: GoogleFonts.poppins(
                             fontSize: 18,
                             color: Theme.of(
@@ -126,7 +140,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Try adjusting your filters',
+                          'Coba sesuaikan filter Anda',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             color: Theme.of(
@@ -183,7 +197,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                               ),
                               title: Text(
                                 transaction.customerName ??
-                                    'Customer #${transaction.customerId}',
+                                    'Pelanggan #${transaction.customerId}',
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -225,7 +239,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            'Items:',
+                                            'Item:',
                                             style: GoogleFonts.poppins(
                                               fontWeight: FontWeight.w600,
                                               fontSize: 14,
@@ -295,7 +309,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Error loading transactions',
+                      'Error memuat transaksi',
                       style: GoogleFonts.poppins(fontSize: 18),
                     ),
                     const SizedBox(height: 8),
@@ -307,7 +321,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: () => ref.invalidate(transactionListProvider),
-                      child: const Text('Retry'),
+                      child: const Text('Coba Lagi'),
                     ),
                   ],
                 ),
@@ -337,8 +351,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           TextField(
             controller: _searchController,
             decoration: InputDecoration(
-              labelText: 'Search Customer',
-              hintText: 'Type customer name...',
+              labelText: 'Cari Pelanggan',
+              hintText: 'Ketik nama pelanggan...',
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
@@ -367,8 +381,34 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             children: [
               Flexible(
                 flex: 2,
-                child: OutlinedButton.icon(
-                  onPressed: () async {
+                child: TextField(
+                  readOnly: true,
+                  controller: _dateController,
+                  decoration: InputDecoration(
+                    labelText: 'Filter Tanggal',
+                    prefixIcon: const Icon(Icons.calendar_today, size: 16),
+                    suffixIcon: _selectedDate != null
+                        ? IconButton(
+                            icon: const Icon(Icons.clear, size: 18),
+                            onPressed: () {
+                              setState(() {
+                                _selectedDate = null;
+                                _updateDateController();
+                              });
+                            },
+                            tooltip: 'Hapus filter tanggal',
+                          )
+                        : null,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    filled: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 12,
+                    ),
+                  ),
+                  onTap: () async {
                     final date = await showDatePicker(
                       context: context,
                       initialDate: _selectedDate ?? DateTime.now(),
@@ -378,35 +418,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                     if (date != null) {
                       setState(() {
                         _selectedDate = date;
+                        _updateDateController();
                       });
                     }
                   },
-                  icon: const Icon(Icons.calendar_today, size: 16),
-                  label: Flexible(
-                    child: Text(
-                      _selectedDate == null
-                          ? 'Filter Date'
-                          : DateFormat('MMM dd').format(_selectedDate!),
-                      style: GoogleFonts.poppins(fontSize: 11),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
                 ),
               ),
-              if (_selectedDate != null) ...[
-                const SizedBox(width: 4),
-                IconButton(
-                  icon: const Icon(Icons.clear, size: 18),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onPressed: () {
-                    setState(() {
-                      _selectedDate = null;
-                    });
-                  },
-                  tooltip: 'Clear date filter',
-                ),
-              ],
               const SizedBox(width: 8),
               Flexible(
                 flex: 2,
@@ -429,7 +446,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                     const DropdownMenuItem<TransactionStatus?>(
                       value: null,
                       child: Text(
-                        'All Status',
+                        'Semua Status',
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -545,7 +562,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           ref.invalidate(transactionListProvider);
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Status updated to ${status.label}')),
+              SnackBar(
+                content: Text('Status diperbarui menjadi ${status.label}'),
+              ),
             );
           }
         } catch (e) {

@@ -40,7 +40,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading product: ${e.toString()}')),
+          SnackBar(content: Text('Error memuat produk: ${e.toString()}')),
         );
       }
     } finally {
@@ -92,8 +92,8 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.productId == null
-                ? 'Product created successfully'
-                : 'Product updated successfully'),
+                ? 'Produk berhasil dibuat'
+                : 'Produk berhasil diperbarui'),
           ),
         );
       }
@@ -116,7 +116,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
       return Scaffold(
         appBar: AppBar(
           title: Text(
-            'Loading...',
+            'Memuat...',
             style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
           ),
         ),
@@ -127,7 +127,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.productId == null ? 'Add Product' : 'Edit Product',
+          widget.productId == null ? 'Tambah Produk' : 'Edit Produk',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -141,7 +141,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Product Name',
+                  labelText: 'Nama Produk',
                   prefixIcon: const Icon(Icons.inventory_2_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -149,7 +149,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter product name';
+                    return 'Masukkan nama produk';
                   }
                   return null;
                 },
@@ -173,7 +173,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
                     return 'Masukkan angka yang valid';
                   }
                   if (double.parse(value) <= 0) {
-                    return 'Harga harus lebih dari 0';
+                    return 'Harga harus lebih besar dari 0';
                   }
                   return null;
                 },
@@ -183,7 +183,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
                 controller: _stockController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Stock',
+                  labelText: 'Stok',
                   prefixIcon: const Icon(Icons.inventory),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -191,13 +191,13 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter stock quantity';
+                    return 'Masukkan jumlah stok';
                   }
                   if (int.tryParse(value) == null) {
-                    return 'Please enter a valid number';
+                    return 'Masukkan angka yang valid';
                   }
                   if (int.parse(value) < 0) {
-                    return 'Stock cannot be negative';
+                    return 'Stok tidak boleh negatif';
                   }
                   return null;
                 },
@@ -218,7 +218,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : Text(
-                        widget.productId == null ? 'Create Product' : 'Update Product',
+                        widget.productId == null ? 'Buat Produk' : 'Perbarui Produk',
                         style: GoogleFonts.poppins(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

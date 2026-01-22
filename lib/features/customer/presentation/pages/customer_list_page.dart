@@ -15,14 +15,14 @@ class CustomerListPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Customers',
+          'Pelanggan',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: () => context.push('/customers/add'),
-            tooltip: 'Add Customer',
+            tooltip: 'Tambah Pelanggan',
           ),
         ],
       ),
@@ -40,7 +40,7 @@ class CustomerListPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'No customers yet',
+                    'Belum ada pelanggan',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -50,7 +50,7 @@ class CustomerListPage extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: () => context.push('/customers/add'),
                     icon: const Icon(Icons.add),
-                    label: const Text('Add Customer'),
+                    label: const Text('Tambah Pelanggan'),
                   ),
                 ],
               ),
@@ -125,7 +125,7 @@ class CustomerListPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Error loading customers',
+                'Error memuat pelanggan',
                 style: GoogleFonts.poppins(fontSize: 18),
               ),
               const SizedBox(height: 8),
@@ -137,7 +137,7 @@ class CustomerListPage extends ConsumerWidget {
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => ref.invalidate(customerListProvider),
-                child: const Text('Retry'),
+                child: const Text('Coba Lagi'),
               ),
             ],
           ),

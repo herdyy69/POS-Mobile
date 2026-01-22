@@ -37,7 +37,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final margin = double.tryParse(_marginController.text.trim());
     if (margin == null || margin < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid margin percentage')),
+        const SnackBar(content: Text('Masukkan persentase margin yang valid')),
       );
       return;
     }
@@ -50,7 +50,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Global margin updated successfully')),
+          const SnackBar(content: Text('Margin global berhasil diperbarui')),
         );
       }
     } catch (e) {
@@ -70,16 +70,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Are you sure you want to logout?'),
+        title: const Text('Keluar'),
+        content: const Text('Apakah Anda yakin ingin keluar?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Logout'),
+            child: const Text('Keluar'),
           ),
         ],
       ),
@@ -94,7 +94,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Logout error: ${e.toString()}')),
+            SnackBar(content: Text('Error keluar: ${e.toString()}')),
           );
         }
       }
@@ -108,7 +108,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Settings',
+          'Pengaturan',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -122,7 +122,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Global Margin',
+                    'Margin Global',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -133,7 +133,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       .slideX(begin: -0.1, end: 0),
                   const SizedBox(height: 8),
                   Text(
-                    'Set the default profit margin percentage for all products',
+                    'Atur persentase margin keuntungan default untuk semua produk',
                     style: GoogleFonts.poppins(
                       fontSize: 14,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -170,14 +170,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                     height: 20,
                                     child: CircularProgressIndicator(strokeWidth: 2),
                                   )
-                                : const Text('Update'),
+                                : const Text('Perbarui'),
                           ),
                         ],
                       );
                     },
                     loading: () => const Center(child: CircularProgressIndicator()),
                     error: (error, stack) => Text(
-                      'Error loading margin: ${error.toString()}',
+                      'Error memuat margin: ${error.toString()}',
                       style: const TextStyle(color: Colors.red),
                     ),
                   ),
@@ -193,7 +193,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             onPressed: _handleLogout,
             icon: const Icon(Icons.logout),
             label: Text(
-              'Logout',
+              'Keluar',
               style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
             ),
             style: FilledButton.styleFrom(

@@ -98,7 +98,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       .slideY(begin: -0.2, end: 0),
                   const SizedBox(height: 8),
                   Text(
-                    'B2B Distribution Management',
+                    'Manajemen Distribusi B2B',
                     style: GoogleFonts.poppins(
                       fontSize: 16,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -117,10 +117,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
+                            return 'Masukkan email Anda';
                           }
                           if (!value.contains('@')) {
-                            return 'Please enter a valid email';
+                            return 'Masukkan email yang valid';
                           }
                           return null;
                         },
@@ -141,7 +141,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
+                            return 'Masukkan password Anda';
                           }
                           return null;
                         },
@@ -198,7 +198,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 ),
                               )
                             : Text(
-                                'Login',
+                                'Masuk',
                                 style: GoogleFonts.poppins(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,

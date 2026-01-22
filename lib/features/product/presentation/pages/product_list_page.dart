@@ -16,14 +16,14 @@ class ProductListPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Products',
+          'Produk',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: () => context.push('/products/add'),
-            tooltip: 'Add Product',
+            tooltip: 'Tambah Produk',
           ),
         ],
       ),
@@ -41,7 +41,7 @@ class ProductListPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'No products yet',
+                    'Belum ada produk',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -51,7 +51,7 @@ class ProductListPage extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: () => context.push('/products/add'),
                     icon: const Icon(Icons.add),
-                    label: const Text('Add Product'),
+                    label: const Text('Tambah Produk'),
                   ),
                 ],
               ),
@@ -94,7 +94,7 @@ class ProductListPage extends ConsumerWidget {
                           style: GoogleFonts.poppins(fontSize: 14),
                         ),
                         Text(
-                          'Stock: ${product.stock}',
+                          'Stok: ${product.stock}',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             color: product.stock > 0
@@ -130,7 +130,7 @@ class ProductListPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Error loading products',
+                'Error memuat produk',
                 style: GoogleFonts.poppins(fontSize: 18),
               ),
               const SizedBox(height: 8),
@@ -142,7 +142,7 @@ class ProductListPage extends ConsumerWidget {
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => ref.invalidate(productListProvider),
-                child: const Text('Retry'),
+                child: const Text('Coba Lagi'),
               ),
             ],
           ),

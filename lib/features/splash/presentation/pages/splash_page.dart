@@ -63,7 +63,7 @@ class _SplashPageState extends State<SplashPage> {
                   .slideY(begin: 0.2, end: 0),
               const SizedBox(height: 8),
               Text(
-                    'B2B Distribution Management',
+                    'Manajemen Distribusi B2B',
                     style: GoogleFonts.poppins(
                       fontSize: 16,
                       color: Colors.white70,

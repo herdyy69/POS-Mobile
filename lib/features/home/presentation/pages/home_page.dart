@@ -48,7 +48,7 @@ class _HomePageState extends State<HomePage> {
               },
               icon: const Icon(Icons.add_shopping_cart),
               label: Text(
-                'New Sale',
+                'Penjualan Baru',
                 style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
               ),
             ).animate().scale(delay: 200.ms).fadeIn()
@@ -60,17 +60,17 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(
             icon: const Icon(Icons.dashboard_outlined),
             selectedIcon: const Icon(Icons.dashboard),
-            label: 'Dashboard',
+            label: 'Dasbor',
           ),
           NavigationDestination(
             icon: const Icon(Icons.receipt_long_outlined),
             selectedIcon: const Icon(Icons.receipt_long),
-            label: 'Transactions',
+            label: 'Transaksi',
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),
             selectedIcon: const Icon(Icons.settings),
-            label: 'Settings',
+            label: 'Pengaturan',
           ),
         ],
       ),

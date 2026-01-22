@@ -40,7 +40,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading customer: ${e.toString()}')),
+          SnackBar(content: Text('Error memuat pelanggan: ${e.toString()}')),
         );
       }
     } finally {
@@ -94,8 +94,8 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.customerId == null
-                ? 'Customer created successfully'
-                : 'Customer updated successfully'),
+                ? 'Pelanggan berhasil dibuat'
+                : 'Pelanggan berhasil diperbarui'),
           ),
         );
       }
@@ -118,7 +118,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
       return Scaffold(
         appBar: AppBar(
           title: Text(
-            'Loading...',
+            'Memuat...',
             style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
           ),
         ),
@@ -129,7 +129,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.customerId == null ? 'Add Customer' : 'Edit Customer',
+          widget.customerId == null ? 'Tambah Pelanggan' : 'Edit Pelanggan',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -143,7 +143,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Customer Name',
+                  labelText: 'Nama Pelanggan',
                   prefixIcon: const Icon(Icons.person_outline),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -151,7 +151,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter customer name';
+                    return 'Masukkan nama pelanggan';
                   }
                   return null;
                 },
@@ -161,7 +161,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
                 controller: _addressController,
                 maxLines: 3,
                 decoration: InputDecoration(
-                  labelText: 'Address',
+                  labelText: 'Alamat',
                   prefixIcon: const Icon(Icons.location_on_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -169,7 +169,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter address';
+                    return 'Masukkan alamat';
                   }
                   return null;
                 },
@@ -179,7 +179,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  labelText: 'Phone (Optional)',
+                  labelText: 'Telepon (Opsional)',
                   prefixIcon: const Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -202,7 +202,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : Text(
-                        widget.customerId == null ? 'Create Customer' : 'Update Customer',
+                        widget.customerId == null ? 'Buat Pelanggan' : 'Perbarui Pelanggan',
                         style: GoogleFonts.poppins(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

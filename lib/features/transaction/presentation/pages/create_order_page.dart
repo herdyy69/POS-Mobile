@@ -33,7 +33,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Create Order',
+          'Buat Pesanan',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -50,12 +50,12 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                   if (details.stepIndex > 0)
                     OutlinedButton(
                       onPressed: details.onStepCancel,
-                      child: const Text('Back'),
+                      child: const Text('Kembali'),
                     ),
                   const SizedBox(width: 8),
                   FilledButton(
                     onPressed: details.onStepContinue,
-                    child: Text(_currentStep == 2 ? 'Submit Order' : 'Next'),
+                    child: Text(_currentStep == 2 ? 'Kirim Pesanan' : 'Lanjut'),
                   ),
                 ],
               ),
@@ -63,7 +63,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
           },
           steps: [
             Step(
-              title: const Text('Select Customer'),
+              title: const Text('Pilih Pelanggan'),
               content: _buildCustomerSelection(),
               isActive: _currentStep >= 0,
               state: _currentStep > 0
@@ -73,7 +73,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                         : StepState.indexed),
             ),
             Step(
-              title: const Text('Select Products'),
+              title: const Text('Pilih Produk'),
               content: _buildProductSelection(),
               isActive: _currentStep >= 1,
               state: _currentStep > 1
@@ -81,7 +81,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                   : (_cart.isNotEmpty ? StepState.complete : StepState.indexed),
             ),
             Step(
-              title: const Text('Review Order'),
+              title: const Text('Tinjau Pesanan'),
               content: _buildOrderReview(),
               isActive: _currentStep >= 2,
             ),
@@ -100,13 +100,13 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
           return Column(
             children: [
               const Text(
-                'No customers available. Please add a customer first.',
+                'Belum ada pelanggan. Silakan tambahkan pelanggan terlebih dahulu.',
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: () => context.push('/customers/add'),
                 icon: const Icon(Icons.add),
-                label: const Text('Add Customer'),
+                label: const Text('Tambah Pelanggan'),
               ),
             ],
           );
@@ -121,7 +121,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
               DropdownButtonFormField<Customer>(
                 value: _selectedCustomer,
                 decoration: InputDecoration(
-                  labelText: 'Select Customer',
+                  labelText: 'Pilih Pelanggan',
                   prefixIcon: const Icon(Icons.person_outline),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -143,7 +143,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                 },
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select a customer';
+                    return 'Pilih pelanggan terlebih dahulu';
                   }
                   return null;
                 },
@@ -166,7 +166,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Selected Customer',
+                              'Pelanggan Terpilih',
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
                                 fontSize: 14,
@@ -241,12 +241,14 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
         if (products.isEmpty) {
           return Column(
             children: [
-              const Text('No products available. Please add a product first.'),
+              const Text(
+                'Belum ada produk. Silakan tambahkan produk terlebih dahulu.',
+              ),
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: () => context.push('/products/add'),
                 icon: const Icon(Icons.add),
-                label: const Text('Add Product'),
+                label: const Text('Tambah Produk'),
               ),
             ],
           );
@@ -268,8 +270,8 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
               TextField(
                 controller: _productSearchController,
                 decoration: InputDecoration(
-                  labelText: 'Search Products',
-                  hintText: 'Type product name...',
+                  labelText: 'Cari Produk',
+                  hintText: 'Ketik nama produk...',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _productSearchQuery.isNotEmpty
                       ? IconButton(
@@ -307,7 +309,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'No products found',
+                          'Produk tidak ditemukan',
                           style: GoogleFonts.poppins(
                             fontSize: 16,
                             color: Theme.of(
@@ -317,7 +319,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Try a different search term',
+                          'Coba kata kunci lain',
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             color: Theme.of(
@@ -348,7 +350,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Stock: ${product.stock}'),
+                              Text('Stok: ${product.stock}'),
                               Text(
                                 'Harga: ${CurrencyFormatter.formatRupiah(displayPrice)}',
                                 style: GoogleFonts.poppins(
@@ -423,12 +425,12 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Customer: ${_selectedCustomer?.name ?? 'N/A'}',
+          'Pelanggan: ${_selectedCustomer?.name ?? 'Tidak ada'}',
           style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 16),
         Text(
-          'Items:',
+          'Item:',
           style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
@@ -486,7 +488,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
     if (_currentStep == 0) {
       if (_selectedCustomer == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please select a customer')),
+          const SnackBar(content: Text('Pilih pelanggan terlebih dahulu')),
         );
         return;
       }
@@ -494,7 +496,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
     } else if (_currentStep == 1) {
       if (_cart.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please add at least one product')),
+          const SnackBar(content: Text('Tambahkan minimal satu produk')),
         );
         return;
       }
@@ -535,7 +537,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
       if (mounted) {
         context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Order created successfully!')),
+          const SnackBar(content: Text('Pesanan berhasil dibuat!')),
         );
       }
     } catch (e) {

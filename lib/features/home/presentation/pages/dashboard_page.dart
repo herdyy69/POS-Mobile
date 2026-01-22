@@ -13,7 +13,7 @@ class DashboardPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Dashboard',
+          'Dasbor',
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         elevation: 0,
@@ -27,7 +27,7 @@ class DashboardPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Quick Actions',
+                'Aksi Cepat',
                 style: GoogleFonts.poppins(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -40,7 +40,7 @@ class DashboardPage extends ConsumerWidget {
                     child:
                         _QuickActionCard(
                               icon: Icons.inventory_2_outlined,
-                              title: 'Products',
+                              title: 'Produk',
                               color: Colors.blue,
                               onTap: () => context.push('/products'),
                             )
@@ -53,7 +53,7 @@ class DashboardPage extends ConsumerWidget {
                     child:
                         _QuickActionCard(
                               icon: Icons.people_outline,
-                              title: 'Customers',
+                              title: 'Pelanggan',
                               color: Colors.green,
                               onTap: () => context.push('/customers'),
                             )
@@ -65,7 +65,7 @@ class DashboardPage extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                    'Statistics',
+                    'Statistik',
                     style: GoogleFonts.poppins(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
@@ -90,7 +90,7 @@ class DashboardPage extends ConsumerWidget {
                     children: [
                       _StatCard(
                             icon: Icons.inventory_2,
-                            label: 'Total Products',
+                            label: 'Total Produk',
                             value: stats['products'].toString(),
                             color: Colors.blue,
                           )
@@ -100,7 +100,7 @@ class DashboardPage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       _StatCard(
                             icon: Icons.people,
-                            label: 'Total Customers',
+                            label: 'Total Pelanggan',
                             value: stats['customers'].toString(),
                             color: Colors.green,
                           )
@@ -110,7 +110,7 @@ class DashboardPage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       _StatCard(
                             icon: Icons.receipt_long,
-                            label: 'Total Transactions',
+                            label: 'Total Transaksi',
                             value: stats['transactions'].toString(),
                             color: Colors.orange,
                           )
